@@ -1,0 +1,204 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#Generic",
+  "dc:title": "Ainu NLP Legacy Multi-Layer CLDF Corpus (ain / ainu1240)",
+  "dc:license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "dc:source": "sources.bib",
+  "tables": [
+    {
+      "url": "languages.csv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#LanguageTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id",
+            "datatype": "string"
+          },
+          {
+            "name": "Name",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#name",
+            "datatype": "string"
+          },
+          {
+            "name": "Glottocode",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#glottocode",
+            "datatype": "string"
+          },
+          {
+            "name": "ISO639P3code",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#iso639P3code",
+            "datatype": "string"
+          },
+          {
+            "name": "Latitude",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#latitude",
+            "datatype": "decimal"
+          },
+          {
+            "name": "Longitude",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#longitude",
+            "datatype": "decimal"
+          }
+        ],
+        "primaryKey": [
+          "ID"
+        ]
+      }
+    },
+    {
+      "url": "documents.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "ID",
+            "datatype": "string"
+          },
+          {
+            "name": "Language_ID",
+            "datatype": "string"
+          },
+          {
+            "name": "Source_ID",
+            "datatype": "string"
+          },
+          {
+            "name": "Period",
+            "datatype": "string"
+          },
+          {
+            "name": "Text_License",
+            "datatype": "string"
+          },
+          {
+            "name": "Annotation_License",
+            "datatype": "string"
+          }
+        ],
+        "primaryKey": [
+          "ID"
+        ],
+        "foreignKeys": [
+          {
+            "columnReference": [
+              "Language_ID"
+            ],
+            "reference": {
+              "resource": "languages.csv",
+              "columnReference": [
+                "ID"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "examples.csv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#ExampleTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id",
+            "datatype": "string"
+          },
+          {
+            "name": "Language_ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#languageReference",
+            "datatype": "string"
+          },
+          {
+            "name": "Document_ID",
+            "datatype": "string"
+          },
+          {
+            "name": "Line_Num",
+            "datatype": "integer"
+          },
+          {
+            "name": "Primary_Text",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#primaryText",
+            "datatype": "string"
+          },
+          {
+            "name": "Transliteration",
+            "datatype": "string"
+          },
+          {
+            "name": "Normalized_Text",
+            "datatype": "string"
+          },
+          {
+            "name": "Analyzed_Word",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#analyzedWord",
+            "datatype": "string"
+          },
+          {
+            "name": "Gloss",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#gloss",
+            "datatype": "string"
+          },
+          {
+            "name": "Translated_Text",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#translatedText",
+            "datatype": "string"
+          },
+          {
+            "name": "Translation_JA",
+            "datatype": "string"
+          },
+          {
+            "name": "Script_Original",
+            "datatype": "string"
+          },
+          {
+            "name": "Boundary_Gold_Level",
+            "datatype": "string"
+          },
+          {
+            "name": "Unit_Type",
+            "datatype": "string"
+          },
+          {
+            "name": "Source",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#source",
+            "datatype": "string"
+          }
+        ],
+        "primaryKey": [
+          "ID"
+        ],
+        "foreignKeys": [
+          {
+            "columnReference": [
+              "Language_ID"
+            ],
+            "reference": {
+              "resource": "languages.csv",
+              "columnReference": [
+                "ID"
+              ]
+            }
+          },
+          {
+            "columnReference": [
+              "Document_ID"
+            ],
+            "reference": {
+              "resource": "documents.csv",
+              "columnReference": [
+                "ID"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

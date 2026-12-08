@@ -1,0 +1,21 @@
+{
+  "loaded_by_source": {
+    "seed_verified_grammar": 47,
+    "ud_ainu_chiri1923": 1552,
+    "ud_ainu_kanazawa1898": 15722,
+    "ud_ainu_cyrillic1875": 48,
+    "ninjal_ainu_folklore": 0
+  },
+  "deduplication": {
+    "input_units": 17369,
+    "kept_units": 10936,
+    "duplicates_removed": 6433,
+    "duplicates_removed_by_source": {
+      "ud_ainu_chiri1923": 698,
+      "ud_ainu_kanazawa1898": 5720,
+      "ud_ainu_cyrillic1875": 15
+    }
+  },
+  "redistributable_units": 10936,
+  "license_blocked_units_by_source": {}
+}

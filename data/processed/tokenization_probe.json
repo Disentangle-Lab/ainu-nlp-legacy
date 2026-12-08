@@ -1,0 +1,922 @@
+{
+  "probe_version": "0.2.0",
+  "unicode_normalization": "NFC",
+  "sentencepiece_leading_metaspace_excluded": true,
+  "bootstrap_resamples": 2000,
+  "random_baseline_draws": 300,
+  "seed": 42,
+  "audit": {
+    "total_rows_scanned": 10936,
+    "single_word_candidates": 6990,
+    "locked_unique_dialect_forms": 3160,
+    "duplicates_collapsed": 3830,
+    "mismatch_excluded": 0,
+    "clitic_boundaries_total": 306,
+    "affix_boundaries_total": 526
+  },
+  "zero_shot_llm_tokenizers": {
+    "o200k_base": {
+      "tokenizer": "o200k_base",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 2.4839,
+        "ci95_low": 2.45,
+        "ci95_high": 2.5187
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 0.4062,
+        "ci95_low": 0.4029,
+        "ci95_high": 0.4094
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 1,
+        "words_affected": 1
+      },
+      "mba": {
+        "precision": 0.0655,
+        "precision_ci95": [
+          0.0585,
+          0.073
+        ],
+        "recall": 0.369,
+        "recall_ci95": [
+          0.3383,
+          0.401
+        ],
+        "f1": 0.1112,
+        "f1_ci95": [
+          0.1001,
+          0.123
+        ],
+        "total_tp": 307,
+        "total_fp": 4381,
+        "total_fn": 525
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 0.3039,
+        "clitic_eq_hits": 93,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 0.4068,
+        "affix_hyphen_hits": 214,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.2852,
+        "p_value": 3.363e-60,
+        "ci95_low": 0.251,
+        "ci95_high": 0.3189
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.0326,
+        "p_value": 0.06689,
+        "ci95_low": -0.0036,
+        "ci95_high": 0.0705
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0894,
+        "f1_ci95": [
+          0.0799,
+          0.0977
+        ]
+      },
+      "delta_f1_over_random": 0.0218
+    },
+    "cl100k_base": {
+      "tokenizer": "cl100k_base",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 2.7348,
+        "ci95_low": 2.6952,
+        "ci95_high": 2.7734
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 0.4441,
+        "ci95_low": 0.4407,
+        "ci95_high": 0.4475
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 1,
+        "words_affected": 1
+      },
+      "mba": {
+        "precision": 0.0611,
+        "precision_ci95": [
+          0.0552,
+          0.0677
+        ],
+        "recall": 0.4026,
+        "recall_ci95": [
+          0.3715,
+          0.4356
+        ],
+        "f1": 0.1061,
+        "f1_ci95": [
+          0.0963,
+          0.1167
+        ],
+        "total_tp": 335,
+        "total_fp": 5146,
+        "total_fn": 497
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 0.3464,
+        "clitic_eq_hits": 106,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 0.4354,
+        "affix_hyphen_hits": 229,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.2943,
+        "p_value": 3.517e-64,
+        "ci95_low": 0.2605,
+        "ci95_high": 0.3274
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.0441,
+        "p_value": 0.01316,
+        "ci95_low": 0.0078,
+        "ci95_high": 0.08
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0911,
+        "f1_ci95": [
+          0.084,
+          0.0993
+        ]
+      },
+      "delta_f1_over_random": 0.015
+    },
+    "xlm-roberta-base": {
+      "tokenizer": "xlm-roberta-base",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 2.4642,
+        "ci95_low": 2.4297,
+        "ci95_high": 2.4991
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 0.4052,
+        "ci95_low": 0.4015,
+        "ci95_high": 0.4089
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 0,
+        "words_affected": 0
+      },
+      "mba": {
+        "precision": 0.0907,
+        "precision_ci95": [
+          0.0823,
+          0.0994
+        ],
+        "recall": 0.4952,
+        "recall_ci95": [
+          0.4604,
+          0.5275
+        ],
+        "f1": 0.1533,
+        "f1_ci95": [
+          0.1399,
+          0.1668
+        ],
+        "total_tp": 412,
+        "total_fp": 4132,
+        "total_fn": 420
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 0.5229,
+        "clitic_eq_hits": 160,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 0.4791,
+        "affix_hyphen_hits": 252,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.3162,
+        "p_value": 2.618e-74,
+        "ci95_low": 0.2833,
+        "ci95_high": 0.3482
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.1031,
+        "p_value": 6.274e-09,
+        "ci95_low": 0.0678,
+        "ci95_high": 0.1383
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0931,
+        "f1_ci95": [
+          0.0843,
+          0.1012
+        ]
+      },
+      "delta_f1_over_random": 0.0602
+    },
+    "google/mt5-base": {
+      "tokenizer": "google/mt5-base",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 2.5275,
+        "ci95_low": 2.4918,
+        "ci95_high": 2.5642
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 0.421,
+        "ci95_low": 0.4161,
+        "ci95_high": 0.4261
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 0,
+        "words_affected": 0
+      },
+      "mba": {
+        "precision": 0.0931,
+        "precision_ci95": [
+          0.0841,
+          0.1025
+        ],
+        "recall": 0.4471,
+        "recall_ci95": [
+          0.4125,
+          0.4812
+        ],
+        "f1": 0.1541,
+        "f1_ci95": [
+          0.1403,
+          0.1684
+        ],
+        "total_tp": 372,
+        "total_fp": 3625,
+        "total_fn": 460
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 0.4444,
+        "clitic_eq_hits": 136,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 0.4487,
+        "affix_hyphen_hits": 236,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.2947,
+        "p_value": 2.493e-64,
+        "ci95_low": 0.2614,
+        "ci95_high": 0.3267
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.0929,
+        "p_value": 1.671e-07,
+        "ci95_low": 0.0574,
+        "ci95_high": 0.1261
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0939,
+        "f1_ci95": [
+          0.0849,
+          0.104
+        ]
+      },
+      "delta_f1_over_random": 0.0602
+    },
+    "Llamacha/pos_quechua": {
+      "tokenizer": "Llamacha/pos_quechua",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 2.6709,
+        "ci95_low": 2.6307,
+        "ci95_high": 2.7095
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 0.4351,
+        "ci95_low": 0.4312,
+        "ci95_high": 0.4389
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 0,
+        "words_affected": 0
+      },
+      "mba": {
+        "precision": 0.0929,
+        "precision_ci95": [
+          0.0853,
+          0.1011
+        ],
+        "recall": 0.5889,
+        "recall_ci95": [
+          0.5545,
+          0.6222
+        ],
+        "f1": 0.1605,
+        "f1_ci95": [
+          0.1483,
+          0.1735
+        ],
+        "total_tp": 490,
+        "total_fp": 4785,
+        "total_fn": 342
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 0.5294,
+        "clitic_eq_hits": 162,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 0.6236,
+        "affix_hyphen_hits": 328,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.3037,
+        "p_value": 2.12e-68,
+        "ci95_low": 0.2702,
+        "ci95_high": 0.3356
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.074,
+        "p_value": 3.163e-05,
+        "ci95_low": 0.0369,
+        "ci95_high": 0.1085
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0933,
+        "f1_ci95": [
+          0.0845,
+          0.1015
+        ]
+      },
+      "delta_f1_over_random": 0.0672
+    }
+  },
+  "document_heldout_bpe": {
+    "protocol": "train_on_train_docs_eval_on_unseen_heldout_test_docs",
+    "zero_doc_overlap": true,
+    "zero_exact_text_norm_overlap": true,
+    "train_doc_ids": [
+      "chiri1923_SYOS_10",
+      "chiri1923_SYOS_6",
+      "chitose_doc_01",
+      "dobrotvorsky1875_p90",
+      "horobetsu_doc_01",
+      "kanazawa1898_sec_ア",
+      "kanazawa1898_sec_イ",
+      "kanazawa1898_sec_ウ",
+      "kanazawa1898_sec_オ",
+      "kanazawa1898_sec_カ",
+      "kanazawa1898_sec_キ",
+      "kanazawa1898_sec_ク",
+      "kanazawa1898_sec_ケ",
+      "kanazawa1898_sec_サ",
+      "kanazawa1898_sec_ス",
+      "kanazawa1898_sec_セ",
+      "kanazawa1898_sec_ソ",
+      "kanazawa1898_sec_ツ",
+      "kanazawa1898_sec_テ",
+      "kanazawa1898_sec_ナ",
+      "kanazawa1898_sec_ヌ",
+      "kanazawa1898_sec_ハ",
+      "kanazawa1898_sec_フ",
+      "kanazawa1898_sec_ヘ",
+      "kanazawa1898_sec_ホ",
+      "kanazawa1898_sec_マ",
+      "kanazawa1898_sec_ミ",
+      "kanazawa1898_sec_ム",
+      "kanazawa1898_sec_メ",
+      "kanazawa1898_sec_モ",
+      "kanazawa1898_sec_ヤ",
+      "kanazawa1898_sec_ユ",
+      "kanazawa1898_sec_ヨ",
+      "kanazawa1898_sec_ラ",
+      "kanazawa1898_sec_レ",
+      "kanazawa1898_sec_ロ",
+      "kanazawa1898_sec_ワ",
+      "kanazawa1898_sec_子",
+      "sakhalin_doc_01",
+      "saru_doc_01",
+      "saru_doc_03"
+    ],
+    "test_doc_ids": [
+      "chiri1923_SYOS_1",
+      "chitose_doc_02",
+      "horobetsu_doc_02",
+      "kanazawa1898_sec_エ",
+      "kanazawa1898_sec_コ",
+      "kanazawa1898_sec_シ",
+      "kanazawa1898_sec_タ",
+      "kanazawa1898_sec_チ",
+      "kanazawa1898_sec_ト",
+      "kanazawa1898_sec_ニ",
+      "kanazawa1898_sec_ノ",
+      "kanazawa1898_sec_ヒ",
+      "kanazawa1898_sec_リ",
+      "kanazawa1898_sec_ル",
+      "sakhalin_doc_02",
+      "saru_doc_02"
+    ],
+    "n_train_words": 2124,
+    "n_raw_heldout_test_words": 1036,
+    "exact_overlap_dropped_from_test": 112,
+    "n_test_words": 924,
+    "char_heldout_ref": {
+      "tokenizer": "char",
+      "n_evaluated": 924,
+      "fertility": {
+        "n": 924,
+        "mean": 6.9091,
+        "ci95_low": 6.7522,
+        "ci95_high": 7.0704
+      },
+      "tokens_per_char": {
+        "n": 924,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 0,
+        "words_affected": 0
+      },
+      "mba": {
+        "precision": 0.076,
+        "precision_ci95": [
+          0.0699,
+          0.0827
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1": 0.1413,
+        "f1_ci95": [
+          0.1306,
+          0.1527
+        ],
+        "total_tp": 415,
+        "total_fp": 5045,
+        "total_fn": 0
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 1.0,
+        "clitic_eq_hits": 161,
+        "clitic_eq_total": 161,
+        "affix_hyphen_recall": 1.0,
+        "affix_hyphen_hits": 254,
+        "affix_hyphen_total": 254
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.4411,
+        "p_value": 2.877e-45,
+        "ci95_low": 0.3856,
+        "ci95_high": 0.4948
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.0,
+        "p_value": 1.0,
+        "ci95_low": -0.0,
+        "ci95_high": 0.0
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.1413,
+        "f1_ci95": [
+          0.1413,
+          0.1413
+        ]
+      },
+      "delta_f1_over_random": 0.0
+    },
+    "models": {
+      "bpe_64": {
+        "tokenizer": "bpe_64",
+        "n_evaluated": 924,
+        "fertility": {
+          "n": 924,
+          "mean": 4.5076,
+          "ci95_low": 4.4047,
+          "ci95_high": 4.6169
+        },
+        "tokens_per_char": {
+          "n": 924,
+          "mean": 0.6589,
+          "ci95_low": 0.6522,
+          "ci95_high": 0.6659
+        },
+        "intra_char_utf8_splits": {
+          "total_splits": 0,
+          "words_affected": 0
+        },
+        "mba": {
+          "precision": 0.1098,
+          "precision_ci95": [
+            0.1,
+            0.1205
+          ],
+          "recall": 0.8578,
+          "recall_ci95": [
+            0.8238,
+            0.891
+          ],
+          "f1": 0.1947,
+          "f1_ci95": [
+            0.1788,
+            0.2117
+          ],
+          "total_tp": 356,
+          "total_fp": 2885,
+          "total_fn": 59
+        },
+        "boundary_type_recall": {
+          "clitic_eq_recall": 0.8447,
+          "clitic_eq_hits": 136,
+          "clitic_eq_total": 161,
+          "affix_hyphen_recall": 0.8661,
+          "affix_hyphen_hits": 220,
+          "affix_hyphen_total": 254
+        },
+        "spearman_tokens_vs_morphemes": {
+          "rho": 0.4295,
+          "p_value": 8.929e-43,
+          "ci95_low": 0.3747,
+          "ci95_high": 0.4833
+        },
+        "partial_spearman_ctrl_char_len": {
+          "partial_rho": 0.0723,
+          "p_value": 0.02816,
+          "ci95_low": 0.0128,
+          "ci95_high": 0.1292
+        },
+        "random_baseline_matched_k": {
+          "n_monte_carlo": 300,
+          "f1_mean": 0.1376,
+          "f1_ci95": [
+            0.1275,
+            0.1472
+          ]
+        },
+        "delta_f1_over_random": 0.0571
+      },
+      "bpe_128": {
+        "tokenizer": "bpe_128",
+        "n_evaluated": 924,
+        "fertility": {
+          "n": 924,
+          "mean": 3.8084,
+          "ci95_low": 3.7186,
+          "ci95_high": 3.8983
+        },
+        "tokens_per_char": {
+          "n": 924,
+          "mean": 0.5613,
+          "ci95_low": 0.5548,
+          "ci95_high": 0.5681
+        },
+        "intra_char_utf8_splits": {
+          "total_splits": 0,
+          "words_affected": 0
+        },
+        "mba": {
+          "precision": 0.1268,
+          "precision_ci95": [
+            0.1151,
+            0.1393
+          ],
+          "recall": 0.7928,
+          "recall_ci95": [
+            0.7539,
+            0.832
+          ],
+          "f1": 0.2186,
+          "f1_ci95": [
+            0.2,
+            0.2379
+          ],
+          "total_tp": 329,
+          "total_fp": 2266,
+          "total_fn": 86
+        },
+        "boundary_type_recall": {
+          "clitic_eq_recall": 0.764,
+          "clitic_eq_hits": 123,
+          "clitic_eq_total": 161,
+          "affix_hyphen_recall": 0.811,
+          "affix_hyphen_hits": 206,
+          "affix_hyphen_total": 254
+        },
+        "spearman_tokens_vs_morphemes": {
+          "rho": 0.4411,
+          "p_value": 2.889e-45,
+          "ci95_low": 0.3846,
+          "ci95_high": 0.496
+        },
+        "partial_spearman_ctrl_char_len": {
+          "partial_rho": 0.1177,
+          "p_value": 0.0003406,
+          "ci95_low": 0.0557,
+          "ci95_high": 0.181
+        },
+        "random_baseline_matched_k": {
+          "n_monte_carlo": 300,
+          "f1_mean": 0.1358,
+          "f1_ci95": [
+            0.1236,
+            0.1475
+          ]
+        },
+        "delta_f1_over_random": 0.0828
+      },
+      "bpe_256": {
+        "tokenizer": "bpe_256",
+        "n_evaluated": 924,
+        "fertility": {
+          "n": 924,
+          "mean": 3.3885,
+          "ci95_low": 3.3117,
+          "ci95_high": 3.4675
+        },
+        "tokens_per_char": {
+          "n": 924,
+          "mean": 0.5028,
+          "ci95_low": 0.496,
+          "ci95_high": 0.5101
+        },
+        "intra_char_utf8_splits": {
+          "total_splits": 0,
+          "words_affected": 0
+        },
+        "mba": {
+          "precision": 0.1427,
+          "precision_ci95": [
+            0.1296,
+            0.1565
+          ],
+          "recall": 0.759,
+          "recall_ci95": [
+            0.7184,
+            0.8005
+          ],
+          "f1": 0.2403,
+          "f1_ci95": [
+            0.2201,
+            0.2612
+          ],
+          "total_tp": 315,
+          "total_fp": 1892,
+          "total_fn": 100
+        },
+        "boundary_type_recall": {
+          "clitic_eq_recall": 0.7205,
+          "clitic_eq_hits": 116,
+          "clitic_eq_total": 161,
+          "affix_hyphen_recall": 0.7835,
+          "affix_hyphen_hits": 199,
+          "affix_hyphen_total": 254
+        },
+        "spearman_tokens_vs_morphemes": {
+          "rho": 0.4159,
+          "p_value": 6.054e-40,
+          "ci95_low": 0.3603,
+          "ci95_high": 0.4694
+        },
+        "partial_spearman_ctrl_char_len": {
+          "partial_rho": 0.0878,
+          "p_value": 0.007578,
+          "ci95_low": 0.0241,
+          "ci95_high": 0.1535
+        },
+        "random_baseline_matched_k": {
+          "n_monte_carlo": 300,
+          "f1_mean": 0.131,
+          "f1_ci95": [
+            0.1167,
+            0.1449
+          ]
+        },
+        "delta_f1_over_random": 0.1093
+      },
+      "bpe_512": {
+        "tokenizer": "bpe_512",
+        "n_evaluated": 924,
+        "fertility": {
+          "n": 924,
+          "mean": 3.026,
+          "ci95_low": 2.9567,
+          "ci95_high": 3.0996
+        },
+        "tokens_per_char": {
+          "n": 924,
+          "mean": 0.4512,
+          "ci95_low": 0.4439,
+          "ci95_high": 0.4585
+        },
+        "intra_char_utf8_splits": {
+          "total_splits": 0,
+          "words_affected": 0
+        },
+        "mba": {
+          "precision": 0.164,
+          "precision_ci95": [
+            0.1481,
+            0.1806
+          ],
+          "recall": 0.7398,
+          "recall_ci95": [
+            0.6983,
+            0.7822
+          ],
+          "f1": 0.2685,
+          "f1_ci95": [
+            0.2451,
+            0.2926
+          ],
+          "total_tp": 307,
+          "total_fp": 1565,
+          "total_fn": 108
+        },
+        "boundary_type_recall": {
+          "clitic_eq_recall": 0.6894,
+          "clitic_eq_hits": 111,
+          "clitic_eq_total": 161,
+          "affix_hyphen_recall": 0.7717,
+          "affix_hyphen_hits": 196,
+          "affix_hyphen_total": 254
+        },
+        "spearman_tokens_vs_morphemes": {
+          "rho": 0.4011,
+          "p_value": 5.069e-37,
+          "ci95_low": 0.3453,
+          "ci95_high": 0.4563
+        },
+        "partial_spearman_ctrl_char_len": {
+          "partial_rho": 0.0902,
+          "p_value": 0.006086,
+          "ci95_low": 0.0278,
+          "ci95_high": 0.1546
+        },
+        "random_baseline_matched_k": {
+          "n_monte_carlo": 300,
+          "f1_mean": 0.1287,
+          "f1_ci95": [
+            0.1128,
+            0.1443
+          ]
+        },
+        "delta_f1_over_random": 0.1398
+      }
+    }
+  },
+  "reference_upper_bounds": {
+    "char_full": {
+      "tokenizer": "char",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 6.2266,
+        "ci95_low": 6.1462,
+        "ci95_high": 6.3092
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 0,
+        "words_affected": 0
+      },
+      "mba": {
+        "precision": 0.0504,
+        "precision_ci95": [
+          0.0471,
+          0.0539
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1": 0.0959,
+        "f1_ci95": [
+          0.09,
+          0.1022
+        ],
+        "total_tp": 832,
+        "total_fp": 15684,
+        "total_fn": 0
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 1.0,
+        "clitic_eq_hits": 306,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 1.0,
+        "affix_hyphen_hits": 526,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.3154,
+        "p_value": 5.963e-74,
+        "ci95_low": 0.283,
+        "ci95_high": 0.3476
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.0,
+        "p_value": 1.0,
+        "ci95_low": -0.0,
+        "ci95_high": 0.0
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0959,
+        "f1_ci95": [
+          0.0959,
+          0.0959
+        ]
+      },
+      "delta_f1_over_random": 0.0
+    },
+    "ainu_rule_clitic_oracle": {
+      "tokenizer": "ainu_rule_clitic_oracle",
+      "n_evaluated": 3160,
+      "fertility": {
+        "n": 3160,
+        "mean": 1.3424,
+        "ci95_low": 1.324,
+        "ci95_high": 1.3608
+      },
+      "tokens_per_char": {
+        "n": 3160,
+        "mean": 0.2416,
+        "ci95_low": 0.2377,
+        "ci95_high": 0.2454
+      },
+      "intra_char_utf8_splits": {
+        "total_splits": 0,
+        "words_affected": 0
+      },
+      "mba": {
+        "precision": 0.305,
+        "precision_ci95": [
+          0.2771,
+          0.3327
+        ],
+        "recall": 0.3966,
+        "recall_ci95": [
+          0.3648,
+          0.4275
+        ],
+        "f1": 0.3448,
+        "f1_ci95": [
+          0.3177,
+          0.371
+        ],
+        "total_tp": 330,
+        "total_fp": 752,
+        "total_fn": 502
+      },
+      "boundary_type_recall": {
+        "clitic_eq_recall": 0.683,
+        "clitic_eq_hits": 209,
+        "clitic_eq_total": 306,
+        "affix_hyphen_recall": 0.23,
+        "affix_hyphen_hits": 121,
+        "affix_hyphen_total": 526
+      },
+      "spearman_tokens_vs_morphemes": {
+        "rho": 0.2927,
+        "p_value": 1.929e-63,
+        "ci95_low": 0.2559,
+        "ci95_high": 0.3292
+      },
+      "partial_spearman_ctrl_char_len": {
+        "partial_rho": 0.233,
+        "p_value": 0.0,
+        "ci95_low": 0.1942,
+        "ci95_high": 0.2713
+      },
+      "random_baseline_matched_k": {
+        "n_monte_carlo": 300,
+        "f1_mean": 0.0927,
+        "f1_ci95": [
+          0.0763,
+          0.1087
+        ]
+      },
+      "delta_f1_over_random": 0.2521,
+      "circularity_warning": "CIRCULAR UPPER BOUND ON '=' CLITICS: Matches Ainu person-clitic prefixes used to construct partial gold '=' boundaries. Do NOT compare directly against zero-shot LLM or statistical BPE tokenizers (note low affix '-' recall)."
+    }
+  }
+}

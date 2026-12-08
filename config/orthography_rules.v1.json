@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "release_date": "2026-12-08",
+  "unicode_normalization": "NFC",
+  "description": "Versioned deterministic orthography normalization rules for Ainu (ISO 639-3: ain, Glottocode: ainu1240). Always applied on top of text_translit without ever overwriting text_original. Explicitly defines boundary-stripping for text_norm while morph_seg preserves '=' (clitic/person-marker) and '-' (affix/incorporation) boundaries.",
+  "boundary_policy": {
+    "clitic_marker": "=",
+    "affix_marker": "-",
+    "preserve_in_morph_seg": true,
+    "strip_in_text_norm": true,
+    "notes": "In polysynthetic Ainu, person markers (a=, ku=, e=, ci=, en=, un=, etc.) attach via '=' and derivational/incorporation morphemes attach via '-'. text_norm strips '=' and '-' to yield clean orthographic surface forms for tokenization probes; morph_seg retains both markers as typed gold/partial-gold boundaries."
+  },
+  "target_inventory": {
+    "vowels_hokkaido": ["a", "e", "i", "o", "u"],
+    "vowels_sakhalin_long": ["aa", "ee", "ii", "oo", "uu"],
+    "consonants": ["p", "t", "k", "c", "s", "h", "m", "n", "r", "w", "y", "'"],
+    "notes": "Standard academic Ainu romanization (Tamura / Nakagawa / Bugaeva): 'c' for /tʃ/, 's' for /s~ʃ/, 'y' for /j/, 'w' for /w/, 'r' for /ɾ/. Historical 'ch' -> 'c', 'sh' -> 's', 'ai'/'ei'/'oi'/'ui' diphthongs normalized to 'ay'/'ey'/'oy'/'uy' only in historical orthographies that write vowel-i for glide-y."
+  },
+  "global_pre_rules": [
+    {"id": "G01", "pattern": "\\u00a0", "replacement": " ", "note": "Normalize non-breaking space to ASCII space"},
+    {"id": "G02", "pattern": "\\u3000", "replacement": " ", "note": "Normalize fullwidth ideographic space to ASCII space"},
+    {"id": "G03", "pattern": "[’‘`]", "replacement": "'", "note": "Normalize curly apostrophes/glottal marks to ASCII apostrophe"},
+    {"id": "G04", "pattern": "[‐‑‒–—]", "replacement": "-", "note": "Normalize Unicode dashes to ASCII hyphen-minus"},
+    {"id": "G05", "pattern": "＝", "replacement": "=", "note": "Normalize fullwidth equals sign to ASCII '='"}
+  ],
+  "source_rules": {
+    "standard_latin_and_katakana_ext": [
+      {"id": "S01", "pattern": "ch", "replacement": "c", "note": "Normalize practical 'ch' digraph to academic 'c' (/tʃ/)"},
+      {"id": "S02", "pattern": "sh", "replacement": "s", "note": "Normalize practical 'sh' digraph to academic 's' (/s~ʃ/)"},
+      {"id": "S03", "pattern": "([aeou])i", "replacement": "\\1y", "note": "Post-vocalic tautosyllabic i -> glide y (e.g. ainu -> aynu, kamui -> kamuy; preserves clitics like a=itak)"}
+    ],
+    "chiri_1923_latin": [
+      {"id": "C01", "pattern": "ch", "replacement": "c", "note": "Chiri 1923 'ch' -> academic 'c'"},
+      {"id": "C02", "pattern": "sh", "replacement": "s", "note": "Chiri 1923 'sh' -> academic 's'"},
+      {"id": "C03", "pattern": "ts", "replacement": "c", "note": "Historical 'ts' before u/a -> 'c'"},
+      {"id": "C04", "pattern": "á", "replacement": "a", "note": "Strip Chiri pitch-accent acute mark on a"},
+      {"id": "C05", "pattern": "é", "replacement": "e", "note": "Strip Chiri pitch-accent acute mark on e"},
+      {"id": "C06", "pattern": "í", "replacement": "i", "note": "Strip Chiri pitch-accent acute mark on i"},
+      {"id": "C07", "pattern": "ó", "replacement": "o", "note": "Strip Chiri pitch-accent acute mark on o"},
+      {"id": "C08", "pattern": "ú", "replacement": "u", "note": "Strip Chiri pitch-accent acute mark on u"},
+      {"id": "C09", "pattern": "([aeou])i", "replacement": "\\1y", "note": "Chiri 1923 post-vocalic i -> glide y (e.g. aine -> ayne, ainu -> aynu)"}
+    ],
+    "kanazawa_1898_latin": [
+      {"id": "K01", "pattern": "ch", "replacement": "c", "note": "Kanazawa 1898 'ch' -> academic 'c'"},
+      {"id": "K02", "pattern": "sh", "replacement": "s", "note": "Kanazawa 1898 'sh' -> academic 's'"},
+      {"id": "K03", "pattern": "ts", "replacement": "c", "note": "Kanazawa 1898 'ts' -> 'c'"},
+      {"id": "K04", "pattern": "([aeou])i", "replacement": "\\1y", "note": "Kanazawa 1898 post-vocalic i -> glide y"},
+      {"id": "K05", "pattern": "[áàâā]", "replacement": "a", "note": "Strip accent diacritics on a"},
+      {"id": "K06", "pattern": "[éèêē]", "replacement": "e", "note": "Strip accent diacritics on e"},
+      {"id": "K07", "pattern": "[íìîī]", "replacement": "i", "note": "Strip accent diacritics on i"},
+      {"id": "K08", "pattern": "[óòôō]", "replacement": "o", "note": "Strip accent diacritics on o"},
+      {"id": "K09", "pattern": "[úùûū]", "replacement": "u", "note": "Strip accent diacritics on u"}
+    ],
+    "dobrotvorsky_1875_cyrillic": [
+      {"id": "D01", "pattern": "[\\u0300\\u0301]", "replacement": "", "note": "Strip Russian combining stress accents"},
+      {"id": "D02", "pattern": "ъ", "replacement": "", "note": "Strip pre-reform Russian hard sign"},
+      {"id": "D03", "pattern": "ь", "replacement": "", "note": "Strip Russian soft sign"},
+      {"id": "D04", "pattern": "а", "replacement": "a", "note": "Cyrillic а -> a"},
+      {"id": "D05", "pattern": "е", "replacement": "e", "note": "Cyrillic е -> e"},
+      {"id": "D06", "pattern": "и", "replacement": "i", "note": "Cyrillic и -> i"},
+      {"id": "D07", "pattern": "й", "replacement": "y", "note": "Cyrillic й -> y"},
+      {"id": "D08", "pattern": "о", "replacement": "o", "note": "Cyrillic о -> o"},
+      {"id": "D09", "pattern": "у", "replacement": "u", "note": "Cyrillic у -> u"},
+      {"id": "D10", "pattern": "п", "replacement": "p", "note": "Cyrillic п -> p"},
+      {"id": "D11", "pattern": "т", "replacement": "t", "note": "Cyrillic т -> t"},
+      {"id": "D12", "pattern": "к", "replacement": "k", "note": "Cyrillic к -> k"},
+      {"id": "D13", "pattern": "г", "replacement": "k", "note": "Dobrotvorsky voiced г -> Ainu k"},
+      {"id": "D14", "pattern": "с", "replacement": "s", "note": "Cyrillic с -> s"},
+      {"id": "D15", "pattern": "ш", "replacement": "s", "note": "Cyrillic ш -> s"},
+      {"id": "D16", "pattern": "ч", "replacement": "c", "note": "Cyrillic ч -> c"},
+      {"id": "D17", "pattern": "х", "replacement": "h", "note": "Cyrillic х -> h"},
+      {"id": "D18", "pattern": "м", "replacement": "m", "note": "Cyrillic м -> m"},
+      {"id": "D19", "pattern": "н", "replacement": "n", "note": "Cyrillic н -> n"},
+      {"id": "D20", "pattern": "р", "replacement": "r", "note": "Cyrillic р -> r"},
+      {"id": "D21", "pattern": "в", "replacement": "w", "note": "Cyrillic в -> w"},
+      {"id": "D22", "pattern": "я", "replacement": "ya", "note": "Cyrillic я -> ya"},
+      {"id": "D23", "pattern": "ю", "replacement": "yu", "note": "Cyrillic ю -> yu"}
+    ],
+    "ninjal_standard_latin": [
+      {"id": "N01", "pattern": "á", "replacement": "a", "note": "Strip pitch-accent acute on a in normalized surface form"},
+      {"id": "N02", "pattern": "é", "replacement": "e", "note": "Strip pitch-accent acute on e"},
+      {"id": "N03", "pattern": "í", "replacement": "i", "note": "Strip pitch-accent acute on i"},
+      {"id": "N04", "pattern": "ó", "replacement": "o", "note": "Strip pitch-accent acute on o"},
+      {"id": "N05", "pattern": "ú", "replacement": "u", "note": "Strip pitch-accent acute on u"}
+    ],
+    "pilsudski_1912_sakhalin": [
+      {"id": "P101", "pattern": "ā", "replacement": "aa", "note": "Sakhalin long vowel ā -> aa (preserves phonemic length)"},
+      {"id": "P102", "pattern": "ē", "replacement": "ee", "note": "Sakhalin long vowel ē -> ee"},
+      {"id": "P103", "pattern": "ī", "replacement": "ii", "note": "Sakhalin long vowel ī -> ii"},
+      {"id": "P104", "pattern": "ō", "replacement": "oo", "note": "Sakhalin long vowel ō -> oo"},
+      {"id": "P105", "pattern": "ū", "replacement": "uu", "note": "Sakhalin long vowel ū -> uu"},
+      {"id": "P106", "pattern": "č", "replacement": "c", "note": "Piłsudski Slavic č -> c"},
+      {"id": "P107", "pattern": "š", "replacement": "s", "note": "Piłsudski Slavic š -> s"},
+      {"id": "P108", "pattern": "χ", "replacement": "h", "note": "Piłsudski velar/uvular fricative χ -> h"},
+      {"id": "P109", "pattern": "j", "replacement": "y", "note": "Piłsudski palatal glide j -> y"}
+    ]
+  },
+  "global_post_rules": [
+    {"id": "GP01", "pattern": "\\s+", "replacement": " ", "note": "Collapse repeated whitespace"}
+  ]
+}

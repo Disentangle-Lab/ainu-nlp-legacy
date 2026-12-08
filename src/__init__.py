@@ -1,0 +1,1 @@
+"""Ainu NLP Legacy package."""

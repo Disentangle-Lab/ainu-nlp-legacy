@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Ainu NLP Legacy (ain / ainu1240)"
+message: "If you use this software or dataset pipeline, please cite it as below."
+type: software
+authors:
+  - family-names: "Contreras"
+    given-names: "Maria"
+    affiliation: "Disentangle Lab"
+version: "0.1.0"
+date-released: "2026-12-08"
+license: "Apache-2.0"
+keywords:
+  - ainu
+  - polysynthetic
+  - morphological-segmentation
+  - tokenization
+  - cldf
+  - low-resource-nlp
+repository-code: "https://github.com/disentangle-lab/ainu-nlp-legacy"

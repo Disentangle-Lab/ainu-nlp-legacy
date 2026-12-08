@@ -1,0 +1,25 @@
+{
+  "title": "Ainu NLP Legacy (ain / ainu1240): Multi-Layer Corpus, Katakana-Extended Transliteration, CLDF/Parquet Pipeline, and Morphological Tokenization Probe",
+  "description": "Reproducible computational linguistics pipeline for Ainu (ISO 639-3: ain, Glottocode: ainu1240) preserving five immutable linguistic layers (original -> transliteration -> normalized NFC -> morpheme segmentation with '=' and '-' boundaries -> interlinear gloss), dialect-isolated document-level splits, license-gated CLDF + Parquet export, and bootstrap morphological boundary alignment (MBA) tokenization probes.",
+  "upload_type": "dataset",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Contreras, Maria",
+      "affiliation": "Disentangle Lab"
+    }
+  ],
+  "keywords": [
+    "Ainu",
+    "ain",
+    "ainu1240",
+    "CLDF",
+    "Parquet",
+    "morphological segmentation",
+    "tokenization",
+    "Katakana Phonetic Extensions",
+    "polysynthetic languages",
+    "Disentangle Lab"
+  ],
+  "version": "0.1.0"
+}

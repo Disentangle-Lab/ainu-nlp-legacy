@@ -1,0 +1,109 @@
+{
+  "corpus_version": "0.2.0",
+  "redistributable_only": true,
+  "total_units": 10936,
+  "total_documents": 57,
+  "total_dialects": 4,
+  "units_by_source": {
+    "seed_verified_grammar": 47,
+    "ud_ainu_chiri1923": 854,
+    "ud_ainu_cyrillic1875": 33,
+    "ud_ainu_kanazawa1898": 10002
+  },
+  "dialects": {
+    "chitose": {
+      "units": 10,
+      "documents": 2,
+      "unique_word_types": 10,
+      "scripts": {
+        "latin": 10
+      },
+      "sources": {
+        "seed_verified_grammar": 10
+      },
+      "train_docs": 1,
+      "test_docs": 1,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 5,
+        "test_unique_word_types": 5,
+        "exact_overlap_types": 0,
+        "unseen_test_word_types": 5,
+        "overlap_rate_of_test": 0.0
+      }
+    },
+    "horobetsu": {
+      "units": 862,
+      "documents": 5,
+      "unique_word_types": 686,
+      "scripts": {
+        "latin": 862
+      },
+      "sources": {
+        "seed_verified_grammar": 8,
+        "ud_ainu_chiri1923": 854
+      },
+      "train_docs": 3,
+      "test_docs": 2,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 227,
+        "test_unique_word_types": 515,
+        "exact_overlap_types": 56,
+        "unseen_test_word_types": 459,
+        "overlap_rate_of_test": 0.1087
+      }
+    },
+    "sakhalin": {
+      "units": 41,
+      "documents": 3,
+      "unique_word_types": 33,
+      "scripts": {
+        "latin": 6,
+        "katakana_ext": 2,
+        "cyrillic": 33
+      },
+      "sources": {
+        "seed_verified_grammar": 8,
+        "ud_ainu_cyrillic1875": 33
+      },
+      "train_docs": 2,
+      "test_docs": 1,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 29,
+        "test_unique_word_types": 4,
+        "exact_overlap_types": 0,
+        "unseen_test_word_types": 4,
+        "overlap_rate_of_test": 0.0
+      }
+    },
+    "saru": {
+      "units": 10023,
+      "documents": 47,
+      "unique_word_types": 2431,
+      "scripts": {
+        "katakana_ext": 13,
+        "latin": 10010
+      },
+      "sources": {
+        "seed_verified_grammar": 21,
+        "ud_ainu_kanazawa1898": 10002
+      },
+      "train_docs": 35,
+      "test_docs": 12,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 2028,
+        "test_unique_word_types": 937,
+        "exact_overlap_types": 534,
+        "unseen_test_word_types": 403,
+        "overlap_rate_of_test": 0.5699
+      }
+    }
+  },
+  "morph_audit": {
+    "single_word_units": 6990,
+    "exact_surface_match": 6990,
+    "mismatches": 0,
+    "clitic_boundaries_total": 439,
+    "affix_boundaries_total": 794,
+    "mismatch_examples": []
+  }
+}
